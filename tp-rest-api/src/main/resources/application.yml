@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: tp-rest-api
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none        # jamais de mise a jour automatique hors profil tp
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true   # ex. "role" a l'inscription => 400
+
+app:
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}   # obligatoire : pas de valeur de secours
+    ttl-seconds: ${JWT_TTL_SECONDS:900}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
